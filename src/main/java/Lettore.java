@@ -39,6 +39,17 @@ public class Lettore implements Runnable{
         }
     }
 
+    public Azienda leggiFileJsonSingle() {
+        synchronized(FileLock.LOCK){
+            try (BufferedReader reader = new BufferedReader((new FileReader(file)))) {
+                return gson.fromJson(reader, Azienda.class);
+            } catch (IOException e) {
+                e.printStackTrace();
+                return null;
+            }
+        }
+    }
+
     /**
      * Metodo per avviare il thread {@code Lettore}
      */
